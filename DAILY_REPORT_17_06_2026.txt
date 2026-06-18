@@ -1,0 +1,88 @@
+Date: 17/06/2026
+
+1. Completed Today
+
+[BUG-001] Fixed GoogleAI provider duplicate build_chat_payload() method
+  - Removed second declaration causing PHP fatal error on guitar.pyaai.com
+  - File: class-koshvayra-googleai-provider.php
+  - Error: "Cannot redeclare Koshvayra_GoogleAI_Provider::build_chat_payload()"
+
+[BUG-002] Restored missing plugin class files
+  - class-koshvayra-embeddings.php (vector search)
+  - class-koshvayra-tools.php (tool calling functions)
+  - class-koshvayra-streaming-handler.php (streaming responses)
+  - Files were accidentally deleted from includes/ directory
+
+[BUG-003] Restored $tools property in Koshvayra_API class
+  - Koshvayra_Tools was not being initialized in constructor
+  - This caused tool calling to fail silently
+  - File: class-koshvayra-api.php
+
+[BUG-004] Fixed main plugin file includes list
+  - Added missing class-koshvayra-tools.php and class-koshvayra-embeddings.php
+  - File: koshvayra.php
+
+[FIX-005] Integrated embeddings with search endpoint
+  - Search now uses vector similarity search when enabled
+  - Falls back to keyword search if embeddings unavailable
+  - File: class-koshvayra-api.php (handle_search_rest_request method)
+
+[FIX-006] Fixed provider manager API key retrieval
+  - Changed get_api_key() to get_api_key('nvidia') for explicit provider
+  - File: class-koshvayra-ai-provider-manager.php
+
+[FEATURE] Multi-Provider AI Support (v1.5)
+  - Provider Abstraction Layer with 4 providers:
+    - NVIDIA NIM (default)
+    - OpenAI (ChatGPT)
+    - Anthropic (Claude)
+    - Google AI (Gemini)
+  - Settings page with individual API key fields
+  - Settings page with model selectors per provider
+
+[FEATURE] New plugin files created:
+  - includes/class-koshvayra-user-memory.php (persistent memory)
+  - includes/class-koshvayra-reflection-agent.php (response critique)
+  - includes/class-koshvayra-multi-agent.php (orchestrator + agents)
+  - includes/class-koshvayra-embeddings.php (vector search)
+  - includes/providers/*.php (4 provider classes)
+
+[FEATURE] Settings page enhancements:
+  - AI provider selector dropdown
+  - OpenAI API key field
+  - Anthropic API key field
+  - Google AI API key field
+  - Model selectors for each provider
+
+[WORDPRESS] Fixed WordPress coding standards issues:
+  - Added translator comments for sprintf placeholders
+  - Fixed nonce verification order
+  - Removed deprecated get_site_option parameter
+  - Updated README Tested up to: 7.0, Stable tag: 1.5.0
+
+[DEPLOY] Created koshvayra-1.5.0-upload.zip (62KB)
+
+2. In Progress
+
+- Self-testing on guitar.pyaai.com (working solo, no testing team)
+- Plugin deployed and activated on live site
+
+3. Blockers / Help Needed
+
+- None - working alone without a testing team
+
+4. Learnings
+
+- PHP does not allow duplicate method declarations in same class - causes fatal error at runtime
+- When files seem to disappear, check build/ subfolders for backup copies
+- WordPress coding standards require /* translators: */ comments for sprintf placeholders in translation functions
+- Provider abstraction pattern enables clean separation of API logic - each provider has its own class with common interface
+- Google AI API requires API key in URL query parameter, not in Authorization header like other providers
+
+5. Plan for Tomorrow
+
+- Test chat widget on guitar.pyaai.com with configured provider
+- Verify provider switching works in settings
+- Check wp-content/debug.log if any errors occur
+- If errors found, fix immediately and redeploy
+- If no errors, update Project_context.md with v1.5 completion
